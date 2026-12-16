@@ -10,6 +10,7 @@ export default function Home() {
   const opener = useRef(null);
   const [selected, setSelected] = useState(cards[0]);
   const [playing, setPlaying] = useState(false);
+  const [snowing, setSnowing] = useState(true);
 
   function openCard(card, event) {
     opener.current = event.currentTarget;
@@ -24,16 +25,23 @@ export default function Home() {
   }
 
   return (
-    <>
+    <div className="winter-page">
+      <div className="snowfall snowfall-page" aria-hidden="true" hidden={!snowing} />
       <header className="site-header" id="top">
         <div className="wrap header-content">
           <a className="wordmark" href="#top"><span aria-hidden="true">✦</span> 우리의 성탄 카드</a>
-          <a className="header-link" href="#cards">카드 모음 <span aria-hidden="true">↘</span></a>
+          <nav className="header-actions">
+            <button className="snow-toggle" type="button" aria-pressed={snowing} onClick={() => setSnowing(!snowing)}>
+              <span aria-hidden="true">❄</span> 눈 효과
+            </button>
+            <a className="header-link" href="#cards">카드 모음 <span aria-hidden="true">↘</span></a>
+          </nav>
         </div>
       </header>
 
       <main>
         <section className="wrap hero" aria-labelledby="hero-title">
+          <div className="snowfall snowfall-hero" aria-hidden="true" hidden={!snowing} />
           <div className="hero-copy">
             <p className="season"><span aria-hidden="true">✦</span> Merry Christmas</p>
             <h1 id="hero-title">기쁜 성탄을<br />맞아<span aria-hidden="true">.</span></h1>
@@ -89,6 +97,6 @@ export default function Home() {
           <a className="download-button" href={selected.image} download={`${selected.title}.${selected.preview ? 'gif' : 'png'}`}>카드 저장 <span aria-hidden="true">↓</span></a>
         </div>
       </dialog>
-    </>
+    </div>
   );
 }
