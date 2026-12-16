@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { useRef, useState } from 'react';
 import { cards } from './cards';
+import CarolPlayer from './carol-player';
 
 export default function Home() {
   const dialog = useRef(null);
@@ -38,6 +39,7 @@ export default function Home() {
             <h1 id="hero-title">기쁜 성탄을<br />맞아<span aria-hidden="true">.</span></h1>
             <p className="greeting">같이 웃던 날이 제일 좋더라.<br />내년에도 그런 날이 많았으면 좋겠어.</p>
             <a className="primary-link" href="#cards">성탄 카드 보기 <span aria-hidden="true">↓</span></a>
+            <CarolPlayer />
           </div>
           <button className="hero-art" type="button" onClick={(event) => openCard(cards[0], event)} aria-label="기쁜 성탄을 맞아 카드 크게 보기">
             <Image src={cards[0].image} alt={cards[0].alt} width={1199} height={1312} sizes="(max-width: 700px) calc(100vw - 82px), 495px" preload />

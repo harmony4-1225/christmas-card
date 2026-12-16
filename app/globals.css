@@ -45,6 +45,14 @@ h1, h2, p { margin: 0; }
 .primary-link { display: inline-flex; align-items: center; gap: 22px; min-height: 49px; margin-top: 28px; padding: 9px 16px; border: 1px solid #927e5f; border-radius: 5px; font-size: 14px; font-weight: 700; }
 .primary-link span { color: var(--gold); font-size: 19px; }
 .primary-link:hover { background: #344638; }
+.carol-player { margin-top: 12px; }
+.carol-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; }
+.carol-button, .carol-next { min-height: 44px; padding: 6px 12px; border: 1px solid transparent; border-radius: 5px; background: transparent; color: #eee3ce; font-size: 14px; font-weight: 700; }
+.carol-button { display: inline-flex; align-items: center; gap: 9px; border-color: #927e5f; }
+.carol-button span { color: var(--gold); font-size: 17px; }
+.carol-button:hover, .carol-next:hover { background: #344638; }
+.carol-status { color: var(--gold); font-size: 13px; line-height: 1.5; }
+.carol-status:not(:empty) { margin-top: 6px; }
 .hero-art { display: block; min-width: 0; width: 100%; max-width: 495px; justify-self: end; padding: 7px; background: #ead2a6; border: 1px solid #d8aa66; border-radius: 5px; box-shadow: 0 20px 46px #0d1b18a0; transition: transform .2s ease; }
 .hero-art:hover { transform: translateY(-4px); }
 .hero-art img { display: block; width: 100%; height: auto; border-radius: 2px; }
