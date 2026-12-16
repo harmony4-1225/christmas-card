@@ -30,7 +30,7 @@ export const cards = [
   {
     id: 'nativity',
     title: '아기 예수를 만난 가족',
-    description: '구유에서 퍼지는 작은 빛을 온 가족이 함께 바라보는 성탄의 밤.',
+    description: '온가족 즐거운 성탄을 구유에 오신 아기 예수님과 함께',
     alt: '별이 빛나는 밤, 구유 속 아기 예수 주변에 모인 가족',
     image: '/cards/nativity.gif',
     preview: '/cards/nativity.jpg',
