@@ -1,14 +1,8 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useImperativeHandle, useRef, useState } from 'react';
 
-const carols = [
-  { title: '징글벨', file: '/carols/jingle-bells.wav' },
-  { title: '고요한 밤 거룩한 밤', file: '/carols/silent-night.wav' },
-  { title: 'Deck the Halls', file: '/carols/deck-the-halls.wav' },
-];
-
-function shuffledCarols(previous) {
+function shuffledCarols(carols, previous) {
   const order = [...carols];
   for (let i = order.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -22,27 +16,41 @@ function shuffledCarols(previous) {
   return order;
 }
 
-export default function CarolPlayer() {
+export default function CarolPlayer({ ref, playlist }) {
   const audio = useRef(null);
+  const activePlaylist = useRef(playlist);
   const remaining = useRef([]);
   const [track, setTrack] = useState(null);
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
 
   function play() {
+    const player = audio.current;
     setFailed(false);
-    audio.current.play().catch((error) => {
+    if (player.error) player.load();
+    player.play().catch((error) => {
       if (error.name !== 'AbortError') setFailed(true);
     });
   }
 
   function nextTrack() {
-    if (!remaining.current.length) remaining.current = shuffledCarols(track);
+    if (!remaining.current.length) remaining.current = shuffledCarols(activePlaylist.current, track);
     const next = remaining.current.shift();
     setTrack(next);
     audio.current.src = next.file;
     play();
   }
+
+  useImperativeHandle(ref, () => ({
+    start(carols) {
+      activePlaylist.current = carols;
+      remaining.current = shuffledCarols(carols);
+      nextTrack();
+    },
+    pause() {
+      audio.current.pause();
+    },
+  }));
 
   function togglePlayback() {
     if (!track) {
