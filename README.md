@@ -6,6 +6,8 @@
 
 각 카드를 열면 그 카드의 캐럴 세 곡을 무작위 순서로 재생합니다. Silver Bells, Santa Claus Is Comin’ to Town, Rudolph the Red-Nosed Reindeer의 빅밴드 연주는 YouTube에서, White Christmas의 사중주 연주는 Vimeo에서 재생합니다. 자동 재생이 차단되면 영상의 재생 버튼을 누릅니다. 카드를 닫으면 재생이 멈춥니다. 곡 목록은 `app/carols.js`에서 수정할 수 있습니다.
 
+‘성탄의 기쁨과 사랑’ 카드에는 플루트, 클라리넷, 현악기, 하프를 중심으로 차분하게 편곡한 고요한 밤 거룩한 밤, 저 들 밖에 한밤중에, 그 어린 주 예수가 들어 있습니다.
+
 ## 로컬 실행
 
 Node.js 20.9 이상과 npm이 필요합니다.
